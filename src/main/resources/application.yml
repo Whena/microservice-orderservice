@@ -1,0 +1,22 @@
+server:
+  port: 8081  # hindari bentrok 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/users_db
+    username: users_user
+    password: users_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+
+security:
+  jwt:
+    secret: "change-this-to-a-very-long-256bit-secret-key-string"
+    expiration-ms: 86400000 # 24 jam
